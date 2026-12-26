@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import ToastContainer from './components/ToastContainer';
@@ -34,10 +34,11 @@ function DefaultHomeRedirect() {
 }
 
 export default function App() {
+  const Router = import.meta.env.VITE_DEMO_MODE === 'true' ? HashRouter : BrowserRouter;
   return (
     <ToastProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <Router>
           <Routes>
             <Route path="/login" element={<PublicLoginGuard />} />
 
@@ -82,7 +83,7 @@ export default function App() {
             <Route path="*" element={<DefaultHomeRedirect />} />
           </Routes>
           <ToastContainer />
-        </BrowserRouter>
+        </Router>
       </AuthProvider>
     </ToastProvider>
   );

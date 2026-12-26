@@ -19,8 +19,10 @@ http.interceptors.request.use((config) => {
   return config;
 });
 
+const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true';
+
 function isDemoSession() {
-  return localStorage.getItem('careerai_mode') === 'demo';
+  return DEMO_MODE || localStorage.getItem('careerai_mode') === 'demo';
 }
 
 function getDemoUserId() {
@@ -46,6 +48,11 @@ export function extractErrorMessage(error, fallback = 'Something went wrong.') {
  */
 export const api = {
   async login(email, password) {
+    if (DEMO_MODE) {
+      const demoData = demoStore.login(email, password);
+      localStorage.setItem('careerai_mode', 'demo');
+      return { ...demoData, mode: 'demo' };
+    }
     try {
       const { data } = await http.post('/auth/login', { email, password });
       localStorage.setItem('careerai_mode', 'live');
@@ -61,6 +68,11 @@ export const api = {
   },
 
   async register(payload) {
+    if (DEMO_MODE) {
+      const demoData = demoStore.register(payload);
+      localStorage.setItem('careerai_mode', 'demo');
+      return { ...demoData, mode: 'demo' };
+    }
     try {
       const { data } = await http.post('/auth/register', payload);
       localStorage.setItem('careerai_mode', 'live');
