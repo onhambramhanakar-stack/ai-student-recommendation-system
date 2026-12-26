@@ -1,0 +1,9 @@
+node_modules/
+frontend/dist/
+backend-node/.env
+ml-service/.env
+ml-service/venv/
+ml-service/.venv/
+ml-service/__pycache__/
+*.pyc
+.DS_Store
